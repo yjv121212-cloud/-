@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>على الرايق | لعبة الأسئلة</title>
+  <style>
+    :root{
+      --bg:#08152f;
+      --bg2:#0a2248;
+      --card:#102957ee;
+      --card2:#0d2147f0;
+      --gold:#e7bf63;
+      --gold-dark:#c99220;
+      --text:#f8f1df;
+      --muted:#d2c7b4;
+      --line:rgba(231,191,99,.18);
+      --red:#ff7272;
+      --blue:#72b7ff;
+      --shadow:0 20px 45px rgba(0,0,0,.30);
+      --container:1260px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Tahoma,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top center, rgba(41,90,190,.28), transparent 20%),
+        linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%);
+      min-height:100vh;
+    }
+
+    .container{width:min(var(--container), calc(100% - 32px)); margin:0 auto;}
+    .hidden{display:none !important}
+
+    .page{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 0;
+    }
+
+    .card{
+      background:linear-gradient(180deg,var(--card),var(--card2));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:30px;
+      backdrop-filter:blur(8px);
+    }
+
+    .start-card{
+      width:min(100%,880px);
+      padding:34px;
+      text-align:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 22px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(231,191,99,.08);
+      color:var(--gold);
+      font-weight:800;
+      font-size:18px;
+      margin-bottom:14px;
+    }
+
+    .title{
+      margin:0 0 10px;
+      color:var(--gold);
+      font-size:clamp(50px,7vw,90px);
+      font-weight:900;
+      line-height:1.05;
+    }
+
+    .desc{
+      margin:0 0 24px;
+      color:var(--muted);
+      font-size:22px;
+      line-height:1.9;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      max-width:720px;
+      margin:0 auto;
+    }
+
+    .field.full{grid-column:1/-1}
+
+    .field label{
+      display:block;
+      margin-bottom:8px;
+      color:var(--gold);
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .field input,.field select{
+      width:100%;
+      padding:15px 16px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      font-size:18px;
+      font-weight:700;
+      outline:none;
+      text-align:center;
+    }
+
+    .field select option{color:#111827}
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+      margin-top:22px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:18px;
+      padding:16px 24px;
+      font-weight:900;
+      font-size:18px;
+      transition:.2s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+      color:#111827;
+    }
+
+    .btn-outline{
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(5,16,40,.82);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(231,191,99,.08);
+    }
+
+    .topbar-inner{
+      min-height:92px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:10px 0;
+    }
+
+    .team-side{
+      min-width:220px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-weight:900;
+      font-size:22px;
+    }
+
+    .team-side.left{align-items:flex-start;color:var(--red)}
+    .team-side.right{align-items:flex-end;color:var(--blue)}
+
+    .team-line{display:flex;align-items:center;gap:8px}
+
+    .score-pill{
+      min-width:100px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(231,191,99,.08);
+      color:var(--gold);
+      text-align:center;
+      font-size:18px;
+      font-weight:900;
+    }
+
+    .center-head{text-align:center;display:grid;gap:6px}
+    .center-head strong{color:var(--gold);font-size:36px;font-weight:900}
+    .center-head span{color:var(--muted);font-size:18px;font-weight:800}
+
+    .section{padding:30px 0 34px}
+
+    .section-title{
+      margin:0 0 18px;
+      color:var(--gold);
+      font-size:54px;
+      text-align:center;
+      font-weight:900;
+    }
+
+    .category-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+    }
+
+    .category-card{
+      background:linear-gradient(180deg,rgba(18,48,102,.98),rgba(9,25,55,.98));
+      border:1px solid var(--line);
+      border-radius:24px;
+      min-height:160px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      transition:.2s ease;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      gap:10px;
+    }
+
+    .category-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(231,191,99,.35);
+    }
+
+    .category-card .icon{
+      width:70px;
+      height:70px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      font-size:38px;
+      background:rgba(231,191,99,.1);
+      border:1px solid var(--line);
+    }
+
+    .category-card h3{
+      margin:0;
+      color:var(--gold);
+      font-size:26px;
+      font-weight:900;
+    }
+
+    .category-card p{margin:0;color:var(--muted);font-size:14px}
+
+    .layout{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:1.25fr .9fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .panel{padding:24px;border-radius:28px}
+
+    .panel h2,.panel h3{
+      margin:0 0 16px;
+      color:var(--gold);
+      font-size:36px;
+      font-weight:900;
+    }
+
+    .meta-item{
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px 16px;
+      font-size:20px;
+      font-weight:800;
+      line-height:1.7;
+    }
+
+    .score-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .score-box{
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .score-box span{
+      display:block;
+      color:var(--muted);
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .score-box strong{
+      display:block;
+      margin-top:8px;
+      color:var(--gold);
+      font-size:60px;
+      line-height:1;
+      font-weight:900;
+    }
+
+    .level-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .level-card{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:24px 20px;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+
+    .level-card h4{
+      margin:0 0 16px;
+      color:var(--gold);
+      font-size:32px;
+      font-weight:900;
+    }
+
+    /* تعديل تصميم النقاط ليصبح باللون الذهبي والخط الأسود الغامق */
+    .point-badge,.timer-box{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:110px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:var(--gold);
+      border:1px solid var(--gold-dark);
+      color:#111827;
+      font-weight:900;
+      margin-bottom:14px;
+      font-size:18px;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:rgba(3,17,42,.85);
+      z-index:100;
+    }
+
+    .overlay.show{display:flex}
+
+    .modal{width:min(100%,1000px);padding:36px;border-radius:30px}
+
+    .modal-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+
+    .modal-title{
+      margin:0;
+      color:var(--gold);
+      font-size:42px;
+      font-weight:900;
+    }
+
+    .modal-subtitle{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:22px;
+      font-weight:800;
+    }
+
+    .question-image-wrap{margin:16px 0 24px;text-align:center}
+
+    .question-image{
+      max-width:400px;
+      width:100%;
+      height:auto;
+      display:block;
+      margin:0 auto;
+      border-radius:18px;
+      border:1px solid rgba(231,191,99,.18);
+      background:rgba(255,255,255,.04);
+      padding:10px;
+      box-shadow:var(--shadow);
+    }
+
+    .question-text{
+      margin:20px 0 24px;
+      text-align:center;
+      font-size:52px;
+      line-height:1.6;
+      font-weight:900;
+      color:#ffffff;
+    }
+
+    .answer-box{
+      min-height:120px;
+      background:rgba(231,191,99,.1);
+      border:2px solid var(--gold);
+      border-radius:22px;
+      padding:30px;
+      text-align:center;
+      font-size:64px; 
+      font-weight:900;
+      color:var(--gold);
+      line-height:1.4;
+      margin-bottom:18px;
+    }
+
+    .modal-result{
+      min-height:36px;
+      margin-top:16px;
+      font-size:22px;
+      font-weight:800;
+      line-height:1.8;
+      color:#fff;
+    }
+
+    @media (max-width:1100px){
+      .layout{grid-template-columns:1fr}
+      .category-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    @media (max-width:760px){
+      .form-grid,.category-grid,.level-grid,.score-grid{grid-template-columns:1fr}
+      .center-head{width:100%;order:-1}
+      .question-text{font-size:38px} 
+      .answer-box{font-size:46px; padding:20px;} 
+      .section-title{font-size:42px}
+      .title{font-size:50px;}
+    }
+  </style>
+</head>
+<body>
+  <section id="startPage" class="page">
+    <div class="container">
+      <div class="card start-card">
+        <div class="badge">بداية اللعبة</div>
+        <h1 class="title">على الرايق</h1>
+        <p class="desc">اكتب اسم الفريقين، واختر هدف الفوز، ثم ابدأ اللعبة واختر الفئة ومستوى السؤال.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="teamOneInput">اسم الفريق الأول</label>
+            <input id="teamOneInput" type="text" value="فريق الأحمر">
+          </div>
+          <div class="field">
+            <label for="teamTwoInput">اسم الفريق الثاني</label>
+            <input id="teamTwoInput" type="text" value="فريق الأزرق">
+          </div>
+          <div class="field full">
+            <label for="goalSelect">هدف الفوز</label>
+            <select id="goalSelect">
+              <option value="5">5 نقاط</option>
+              <option value="10">10 نقاط</option>
+              <option value="15" selected>15 نقطة</option>
+              <option value="20">20 نقطة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="startGameBtn" type="button">ابدأ اللعبة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="gamePage" class="hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="team-side left">
+          <div class="team-line">◆ <span id="teamLeftName">فريق الأحمر</span></div>
+          <div class="score-pill" id="teamLeftTopScore">0</div>
+        </div>
+
+        <div class="center-head">
+          <strong>على الرايق</strong>
+          <span id="goalLabel">الهدف: 15</span>
+          <button class="btn btn-outline" id="backToStartBtn" type="button">الرجوع للبداية</button>
+        </div>
+
+        <div class="team-side right">
+          <div class="team-line"><span id="teamRightName">فريق الأزرق</span> ◆</div>
+          <div class="score-pill" id="teamRightTopScore">0</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="categoriesPage">
+        <div class="container">
+          <h2 class="section-title">الفئات</h2>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+      </section>
+
+      <section class="section hidden" id="levelsPage">
+        <div class="container">
+          <div class="card panel" style="margin-bottom:18px;">
+            <div class="btn-row" style="justify-content:space-between; margin-top:0;">
+              <button class="btn btn-outline" id="backToCategoriesBtn" type="button">الرجوع للفئات</button>
+              <div class="meta-item" id="currentCategoryInfo">الفئة الحالية</div>
+            </div>
+          </div>
+
+          <div class="layout">
+            <div class="card panel">
+              <h2>مستويات الأسئلة</h2>
+              <div class="level-grid" id="levelGrid"></div>
+            </div>
+
+            <div class="card panel">
+              <h3>معلومات الجولة</h3>
+              <div class="meta-item" id="turnInfo">الدور الحالي: الفريق الأول</div>
+
+              <div class="score-grid">
+                <div class="score-box">
+                  <span id="teamOneBoxName">الفريق الأول</span>
+                  <strong id="teamOneScore">0</strong>
+                </div>
+                <div class="score-box">
+                  <span id="teamTwoBoxName">الفريق الثاني</span>
+                  <strong id="teamTwoScore">0</strong>
+                </div>
+              </div>
+
+              <div class="btn-row" style="justify-content:flex-start;">
+                <button class="btn btn-primary" id="switchTeamBtn" type="button">تبديل الفريق</button>
+                <button class="btn btn-outline" id="resetGameBtn" type="button">إعادة النقاط</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="questionOverlay">
+    <div class="card modal">
+      <div class="modal-top">
+        <div>
+          <h3 class="modal-title" id="modalCategory">الفئة</h3>
+          <div class="modal-subtitle" id="modalLevel">سؤال سهل • 1 نقطة</div>
+        </div>
+        <button class="btn btn-outline" id="closeModalBtn" type="button">إغلاق</button>
+      </div>
+
+      <div class="timer-box" id="timerBox">الوقت: 00:00</div>
+
+      <div id="questionImageWrap" class="question-image-wrap hidden">
+        <img id="questionImage" class="question-image" src="" alt="صورة السؤال">
+      </div>
+
+      <div class="question-text" id="modalQuestion">السؤال يظهر هنا</div>
+      <div class="answer-box hidden" id="answerBox"></div>
+      <div class="modal-result" id="modalResult"></div>
+
+      <div class="btn-row" style="justify-content:flex-start; margin-top:18px;">
+        <button class="btn btn-primary" id="showAnswerBtn" type="button">إظهار الجواب</button>
+      </div>
+
+      <div class="btn-row hidden" id="assignPointsRow" style="justify-content:flex-start; margin-top:18px;">
+        <button class="btn btn-primary" id="awardTeamOneBtn" type="button">إضافة النقاط للفريق الأول</button>
+        <button class="btn btn-primary" id="awardTeamTwoBtn" type="button">إضافة النقاط للفريق الثاني</button>
+        <button class="btn btn-outline" id="noPointsBtn" type="button">بدون نقاط</button>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-start; margin-top:18px;">
+        <button class="btn btn-primary" id="finishQuestionBtn" type="button">إنهاء السؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="winnerOverlay">
+    <div class="card modal">
+      <div class="modal-top">
+        <div>
+          <h3 class="modal-title">انتهت اللعبة</h3>
+          <div class="modal-subtitle">لدينا فريق فائز</div>
+        </div>
+      </div>
+
+      <div class="question-text" id="winnerText">الفائز يظهر هنا</div>
+
+      <div class="btn-row" style="justify-content:flex-start; margin-top:18px;">
+        <button class="btn btn-primary" id="playAgainBtn" type="button">إعادة اللعب</button>
+        <button class="btn btn-outline" id="closeWinnerBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. الفئات والأسئلة
+    // ==========================================
+    const categories = {
+      "الأعلام": {
+        icon: "🏳️",
+        levels: {
+          easy: {
+            label: "سؤال سهل", level: 1,
+            questions: [
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/br.png", answer: "البرازيل" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/au.png", answer: "أستراليا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/us.png", answer: "أمريكا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/fr.png", answer: "فرنسا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/de.png", answer: "ألمانيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/sa.png", answer: "السعودية" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/eg.png", answer: "مصر" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/jp.png", answer: "اليابان" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/ca.png", answer: "كندا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/it.png", answer: "إيطاليا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/es.png", answer: "إسبانيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/gb.png", answer: "بريطانيا" }
+            ]
+          },
+          medium: {
+            label: "سؤال متوسط", level: 2,
+            questions: [
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/pt.png", answer: "البرتغال" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/gr.png", answer: "اليونان" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/no.png", answer: "النرويج" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/sg.png", answer: "سنغافورة" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/pl.png", answer: "بولندا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/ma.png", answer: "المغرب" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/tr.png", answer: "تركيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/kr.png", answer: "كوريا الجنوبية" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/mx.png", answer: "المكسيك" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/se.png", answer: "السويد" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/za.png", answer: "جنوب أفريقيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/ch.png", answer: "سويسرا" }
+            ]
+          },
+          hard: {
+            label: "سؤال صعب", level: 3,
+            questions: [
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/bt.png", answer: "بوتان" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/mg.png", answer: "مدغشقر" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/am.png", answer: "أرمينيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/lt.png", answer: "ليتوانيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/lv.png", answer: "لاتفيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/ee.png", answer: "إستونيا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/sc.png", answer: "سيشل" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/np.png", answer: "نيبال" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/lk.png", answer: "سريلانكا" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/kz.png", answer: "كازاخستان" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/uy.png", answer: "الأوروغواي" },
+              { question: "ما هذه الدولة؟", image: "https://flagcdn.com/w320/fj.png", answer: "فيجي" }
+            ]
+          }
+        }
+      },
+      "العواصم": {
+        icon: "🏙️",
+        levels: {
+          easy: {
+            label: "سؤال سهل", level: 1,
+            questions: [
+              { question:"ما عاصمة السعودية؟", answer:"الرياض" },
+              { question:"ما عاصمة فرنسا؟", answer:"باريس" },
+              { question:"ما عاصمة مصر؟", answer:"القاهرة" },
+              { question:"ما عاصمة اليابان؟", answer:"طوكيو" },
+              { question:"ما عاصمة بريطانيا؟", answer:"لندن" },
+              { question:"ما عاصمة الإمارات؟", answer:"أبو ظبي" },
+              { question:"ما عاصمة أمريكا؟", answer:"واشنطن" },
+              { question:"ما عاصمة إيطاليا؟", answer:"روما" },
+              { question:"ما عاصمة ألمانيا؟", answer:"برلين" },
+              { question:"ما عاصمة إسبانيا؟", answer:"مدريد" },
+              { question:"ما عاصمة روسيا؟", answer:"موسكو" },
+              { question:"ما عاصمة الصين؟", answer:"بكين" },
+              { question:"ما عاصمة تركيا؟", answer:"أنقرة" }
+            ]
+          },
+          medium: {
+            label: "سؤال متوسط", level: 2,
+            questions: [
+              { question:"ما عاصمة آيسلندا؟", answer:"ريكيافيك" },
+              { question:"ما عاصمة كينيا؟", answer:"نيروبي" },
+              { question:"ما عاصمة فيتنام؟", answer:"هانوي" },
+              { question:"ما عاصمة كولومبيا؟", answer:"بوغوتا" },
+              { question:"ما عاصمة السنغال؟", answer:"داكار" },
+              { question:"ما عاصمة كرواتيا؟", answer:"زغرب" },
+              { question:"ما عاصمة تشيلي؟", answer:"سانتياغو" },
+              { question:"ما عاصمة ماليزيا؟", answer:"كوالالمبور" },
+              { question:"ما عاصمة المجر؟", answer:"بودابست" },
+              { question:"ما عاصمة بيرو؟", answer:"ليما" },
+              { question:"ما عاصمة نيوزيلندا؟", answer:"ويلينغتون" },
+              { question:"ما عاصمة نيجيريا؟", answer:"أبوجا" },
+              { question:"ما عاصمة البرتغال؟", answer:"لشبونة" }
+            ]
+          },
+          hard: {
+            label: "سؤال صعب", level: 3,
+            questions: [
+              { question:"ما عاصمة بوروندي؟", answer:"جيتيكا (أو بوجومبورا)" },
+              { question:"ما عاصمة ميكرونيزيا؟", answer:"باليكير" },
+              { question:"ما عاصمة ليختنشتاين؟", answer:"فادوتس" },
+              { question:"ما عاصمة ليسوتو؟", answer:"ماسيرو" },
+              { question:"ما عاصمة ناورو؟", answer:"يارين" },
+              { question:"ما عاصمة بالاو؟", answer:"نيرولمود" },
+              { question:"ما عاصمة جزر القمر؟", answer:"موروني" },
+              { question:"ما عاصمة توفالو؟", answer:"فونافوتي" },
+              { question:"ما عاصمة كيريباتي؟", answer:"تاراوا" },
+              { question:"ما عاصمة فانواتو؟", answer:"بورت فيلا" },
+              { question:"ما عاصمة بوتان؟", answer:"تيمفو" },
+              { question:"ما عاصمة إريتريا؟", answer:"أسمرة" },
+              { question:"ما عاصمة سانت فينسنت والغرينادين؟", answer:"كينغستاون" }
+            ]
+          }
+        }
+      },
+      "التاريخ": {
+        icon: "🏺",
+        levels: {
+          easy: {
+            label: "سؤال سهل", level: 1,
+            questions: [
+              { question:"كم عدد الخلفاء الراشدين؟", answer:"4" },
+              { question:"من بنى الأهرامات؟", answer:"الفراعنة" },
+              { question:"ما هي القبلة الأولى للمسلمين؟", answer:"المسجد الأقصى" },
+              { question:"من هو موحد ومؤسس المملكة العربية السعودية؟", answer:"الملك عبدالعزيز" },
+              { question:"في أي عام هجري كانت الهجرة النبوية؟", answer:"العام الأول الهجري" },
+              { question:"ما هو لون الراية التي تعني الاستسلام؟", answer:"الأبيض" },
+              { question:"في أي عام ميلادي بدأت الحرب العالمية الأولى؟", answer:"1914" },
+              { question:"من هو أول رئيس للولايات المتحدة الأمريكية؟", answer:"جورج واشنطن" },
+              { question:"ما هو اسم المدينة اليابانية التي ألقيت عليها أول قنبلة ذرية؟", answer:"هيروشيما" },
+              { question:"من هو القائد المسلم الذي فتح الأندلس؟", answer:"طارق بن زياد" },
+              { question:"ما اسم الغزوة التي انتصر فيها المسلمون في شهر رمضان بالعام الثاني للهجرة؟", answer:"غزوة بدر" },
+              { question:"من هو النبي الذي أمر ببناء سفينة للنجاة من الطوفان؟", answer:"نوح عليه السلام" },
+              { question:"في أي دولة يقع المعلم التاريخي تاج محل؟", answer:"الهند" }
+            ]
+          },
+          medium: {
+            label: "سؤال متوسط", level: 2,
+            questions: [
+              { question:"من هو الإمبراطور الروماني الذي أسس مدينة القسطنطينية؟", answer:"قسطنطين العظيم" },
+              { question:"في أي عام سقطت الدولة الأموية؟", answer:"132 هـ" },
+              { question:"من هو الملك الفرنسي الذي لُقب بـ 'الملك الشمس'؟", answer:"لويس الرابع عشر" },
+              { question:"ما هي المعركة الإسلامية التي سُميت بـ 'فتح الفتوح'؟", answer:"معركة نهاوند" },
+              { question:"ما اسم المعاهدة السرية التي قسمت الوطن العربي عام 1916؟", answer:"سايكس بيكو" },
+              { question:"من هو القائد المسلم الذي استعاد القدس بعد انتصاره في معركة حطين؟", answer:"صلاح الدين الأيوبي" },
+              { question:"في أي عام ميلادي سقطت غرناطة (آخر معاقل المسلمين في الأندلس)؟", answer:"1492 م" },
+              { question:"من هي الملكة المصرية التي كانت آخر ملوك الأسرة البطلمية؟", answer:"كليوباترا" },
+              { question:"من هو القائد المغولي الذي اجتاح بغداد وأسقط الخلافة العباسية؟", answer:"هولاكو" },
+              { question:"ما هي الدولة الأوروبية التي قدمت تمثال الحرية كهدية للولايات المتحدة؟", answer:"فرنسا" },
+              { question:"من هو الرحالة المسلم الشهير الذي جاب العالم وكتب 'تحفة النظار'؟", answer:"ابن بطوطة" },
+              { question:"ما اسم الحضارة القديمة التي نشأت بين نهري دجلة والفرات؟", answer:"حضارة بلاد الرافدين (السومرية)" }
+            ]
+          },
+          hard: {
+            label: "سؤال صعب", level: 3,
+            questions: [
+              { question:"من هو القائد المسلم السلجوقي الذي انتصر في معركة ملاذكرد عام 1071م؟", answer:"ألب أرسلان" },
+              { question:"ما اسم المعاهدة التي أنهت حرب الثلاثين عاماً في أوروبا عام 1648؟", answer:"صلح وستفاليا" },
+              { question:"من هو الفرعون المصري الذي خاض معركة قادش الشهيرة ضد الحيثيين؟", answer:"رمسيس الثاني" },
+              { question:"في أي عام ميلادي وقعت معركة جالديران بين العثمانيين والصفويين؟", answer:"1514 م" },
+              { question:"من هو آخر أباطرة حضارة الإنكا الذي أعدمه الإسبان؟", answer:"أتاوالبا" },
+              { question:"من هو القائد القرطاجي الذي عبر جبال الألب بأفياله لمهاجمة الإمبراطورية الرومانية؟", answer:"حنبعل (هانيبال)" },
+              { question:"ما اسم المعركة التي أوقفت الزحف الإسلامي في فرنسا عام 732م؟", answer:"معركة بلاط الشهداء (بواتييه)" },
+              { question:"في أي عام ميلادي وقعت معركة عين جالوت التي انتصر فيها المماليك على المغول؟", answer:"1260 م" },
+              { question:"من هو الملك البابلي الذي وضع أول مسلة قوانين مكتوبة في التاريخ؟", answer:"حمورابي" },
+              { question:"ما اسم السلالة الإمبراطورية التي حكمت الصين قبل سلالة تشينغ الأخيرة؟", answer:"سلالة مينغ" },
+              { question:"ما اسم الحضارة التي ازدهرت في المكسيك قبل الغزو الإسباني بقيادة هيرنان كورتيس؟", answer:"الآزتيك" },
+              { question:"من هو القائد الفارسي الذي قاد جيوش الفرس وهُزم في معركة القادسية؟", answer:"رستم فرخزاد" }
+            ]
+          }
+        }
+      },
+      "كرة القدم": {
+        icon: "⚽",
+        levels: {
+          easy: {
+            label: "سؤال سهل", level: 1,
+            questions: [
+              { question:"كم عدد لاعبي كرة القدم داخل الملعب من الفريق الواحد؟", answer:"11" },
+              { question:"كم عدد الشوطين في مباراة كرة القدم؟", answer:"شوطان" },
+              { question:"كم دقيقة مدة الشوط الواحد؟", answer:"45 دقيقة" },
+              { question:"ما اسم اللاعب الذي يحمي المرمى؟", answer:"حارس المرمى" },
+              { question:"ما اسم الضربة التي تنفذ من زاوية الملعب؟", answer:"ركنية" },
+              { question:"ما اسم الضربة التي تحتسب عند المخالفة داخل منطقة الجزاء؟", answer:"ضربة جزاء" },
+              { question:"ما لون البطاقة التي تعني إنذارًا؟", answer:"البطاقة الصفراء" },
+              { question:"ما لون البطاقة التي تعني طردًا؟", answer:"البطاقة الحمراء" },
+              { question:"ما اسم الخط الذي يقسم الملعب إلى نصفين؟", answer:"خط المنتصف" },
+              { question:"بأي جزء من الجسم يمنع اللاعب العادي من لمس الكرة؟", answer:"اليد" },
+              { question:"ما اسم الهدف الذي يسجله اللاعب في مرماه؟", answer:"هدف عكسي" },
+              { question:"ماذا يسمى بدء المباراة بأول لمسة للكرة؟", answer:"ركلة البداية" }
+            ]
+          },
+          medium: {
+            label: "سؤال متوسط", level: 2,
+            questions: [
+              { question:"ما اسم القانون الذي يمنع المهاجم من التقدم غير القانوني قبل الكرة؟", answer:"التسلل" },
+              { question:"كم تبديلًا يسمح به غالبًا في المباريات الحديثة؟", answer:"5 تبديلات" },
+              { question:"كم عدد ركلات الترجيح الأساسية لكل فريق في البداية؟", answer:"5 ركلات" },
+              { question:"ما اسم البطولة الأوروبية الأهم للأندية؟", answer:"دوري أبطال أوروبا" },
+              { question:"ما اسم البطولة التي تلعب فيها المنتخبات الأوروبية؟", answer:"اليورو" },
+              { question:"ما اسم الجهة المنظمة لكأس العالم؟", answer:"فيفا" },
+              { question:"من هو المدافع الوحيد الذي فاز بالكرة الذهبية في القرن الحادي والعشرين؟", answer:"فابيو كانافارو" },
+              { question:"ما أول منتخب إفريقي شارك في كأس العالم؟", answer:"مصر" },
+              { question:"ما أقدم نادٍ في تاريخ كرة القدم لا يزال موجودًا حتى اليوم؟", answer:"شيفيلد إف سي" },
+              { question:"من هو المدرب الأكثر تتويجًا بدوري أبطال أوروبا؟", answer:"كارلو أنشيلوتي" },
+              { question:"من هو اللاعب الأكثر فوزًا بالألقاب الرسمية في تاريخ كرة القدم؟", answer:"ليونيل ميسي" },
+              { question:"أي منتخب وصل إلى نهائي كأس العالم 3 مرات دون أن يفوز بالبطولة؟", answer:"هولندا" },
+              { question:"من هو اللاعب الوحيد الذي سجل هاتريك في نهائي كأس العالم وخسر اللقب؟", answer:"كيليان مبابي" },
+              { question:"كم يبلغ عرض المرمى الرسمي؟", answer:"7.32 متر" },
+              { question:"كم يبلغ ارتفاع المرمى الرسمي؟", answer:"2.44 متر" }
+            ]
+          },
+          hard: {
+            label: "سؤال صعب", level: 3,
+            questions: [
+              { question:"ما اسم الجهة الرسمية التي تضع قوانين كرة القدم؟", answer:"IFAB" },
+              { question:"كم عدد قوانين كرة القدم الأساسية رسميًا؟", answer:"17 قانونًا" },
+              { question:"من هو الحارس الوحيد الذي فاز بالكرة الذهبية عبر التاريخ؟", answer:"ليف ياشين" },
+              { question:"من هو أول لاعب فاز بكأس العالم لاعبًا ثم فاز به مدربًا؟", answer:"ماريو زاغالو" },
+              { question:"من هو أول نادٍ فاز بدوري أبطال أوروبا بصيغته الحديثة عام 1993؟", answer:"مارسيليا" },
+              { question:"من هو اللاعب الأكثر فوزًا بدوري أبطال أوروبا؟", answer:"باكو خينتو" },
+              { question:"من هو أول نادٍ حقق الثلاثية الأوروبية: الدوري والكأس ودوري الأبطال؟", answer:"سيلتيك" },
+              { question:"من هو أول نادٍ إنجليزي حقق الثلاثية التاريخية؟", answer:"مانشستر يونايتد" },
+              { question:"من هو صاحب أسرع هدف في تاريخ كأس العالم؟", answer:"هاكان شوكور" },
+              { question:"في كم ثانية سُجل أسرع هدف في تاريخ كأس العالم تقريبًا؟", answer:"11 ثانية" },
+              { question:"من هو أصغر لاعب سجل في نهائي كأس العالم؟", answer:"بيليه" },
+              { question:"من هو أكبر لاعب سجل في كأس العالم؟", answer:"روجيه ميلا" },
+              { question:"من هو أول لاعب إفريقي فاز بالكرة الذهبية؟", answer:"جورج وياه" },
+              { question:"في أي عام استُخدمت تقنية VAR لأول مرة في كأس العالم؟", answer:"2018" },
+              { question:"من هو اللاعب الذي سجل هدف يد الله الشهير؟", answer:"دييغو مارادونا" }
+            ]
+          }
+        }
+      },
+      "ألغاز": {
+        icon: "🧩",
+        levels: {
+          easy: {
+            label: "سؤال سهل", level: 1,
+            questions: [
+              { question:"ما هو الشيء الذي ينام ولا يقوم أبداً؟", answer:"الرماد" },
+              { question:"أخوان يلاحقان بعضهما ط طوال الوقت ولا يلحقان ببعضهما أبداً؟", answer:"الليل والنهار" },
+              { question:"ما هو الشيء الذي له عين واحدة ولكنه لا يرى؟", answer:"الإبرة" },
+              { question:"يمشي بلا أرجل، ويبكي بلا عيون، فما هو؟", answer:"السحاب" },
+              { question:"لونه أبيض مثل الثلج، نشربه دائماً فما هو؟", answer:"الحليب (أو الماء)" },
+              { question:"ما هو الشيء الذي كلما أخذت منه كبر؟", answer:"الحفرة" },
+              { question:"عقرب لا يلدغ ولا يخاف منه أحد، ما هو؟", answer:"عقرب الساعة" },
+              { question:"ما هو الشيء الذي يجري ولا يمشي؟", answer:"الماء (أو النهر)" },
+              { question:"كله ثقوب ومع ذلك يحفظ الماء، فما هو؟", answer:"الإسفنج" },
+              { question:"ما هو الباب الذي لا يمكن فتحه؟", answer:"الباب المفتوح" },
+              { question:"ما هو الشيء الذي تأكل منه ولكنك لا تأكله؟", answer:"الصحن" },
+              { question:"ما هو الشيء الذي لا يمشي إلا بالضرب؟", answer:"المسمار" },
+              { question:"له أوراق وما هو بنبات، وله جلد وما هو بحيوان؟", answer:"الكتاب" },
+              { question:"يتحرك دائماً حواليك لكنك لا تراه، فما هو؟", answer:"الهواء" },
+              { question:"ما هو الشيء الذي له أسنان كثيرة ولكنه لا يعض؟", answer:"المشط" }
+            ]
+          },
+          medium: {
+            label: "سؤال متوسط", level: 2,
+            questions: [
+              { question:"شيء يمتلك مدناً بلا منازل، وجبالاً بلا أشجار.. ما هو؟", answer:"الخريطة" },
+              { question:"شيء تملكه أنت، ولكن يستخدمه الناس أكثر منك بكثير، ما هو؟", answer:"اسمك" },
+              { question:"خفيف جداً، ولكن حتى أقوى رجل في العالم لا يمكنه الإمساك بي طويلاً، فمن أنا؟", answer:"الأنفاس" },
+              { question:"ما هو الشيء الذي إذا غليته جمد؟", answer:"البيض" },
+              { question:"ابن الماء وإذا وضع فيه مات، فما هو؟", answer:"الثلج" },
+              { question:"ترى كل شيء ولكن ليس لها عيون، فما هي؟", answer:"المرآة" },
+              { question:"ما هو الشيء الذي يكتب ولا يقرأ؟", answer:"القلم" },
+              { question:"مدينة حمراء، أسوارها خضراء، وسكانها عبيد سود.. فما هي؟", answer:"البطيخ" },
+              { question:"طائر يلد ولا يبيض، فما هو؟", answer:"الخفاش (الوطواط)" },
+              { question:"ما هو الشيء الذي ترميه كلما احتجت إليه؟", answer:"شبكة الصيد (أو مرساة السفينة)" },
+              { question:"ما هو الشيء الذي كلما زاد نقص؟", answer:"العمر" },
+              { question:"يخترق الزجاج ولا يكسره، فما هو؟", answer:"الضوء" },
+              { question:"ما هو الشيء الذي يقرصك ولا تراه أبداً؟", answer:"الجوع (أو البرد)" },
+              { question:"كلمة تتكون من 8 أحرف ولكنها تجمع كل الحروف، فما هي؟", answer:"الأبجدية" }
+            ]
+          },
+          hard: {
+            label: "سؤال صعب", level: 3,
+            questions: [
+              { question:"تخيل أنك مسجون في غرفة مظلمة تماماً ليس لها أبواب أو نوافذ.. كيف تخرج منها؟", answer:"أتوقف عن التخيل!" },
+              { question:"ما هو الشيء الذي كلما كَثُر حُرّاسه، زادت فرصة ضياعه؟", answer:"السر" },
+              { question:"يتحدث بكل لغات العالم، ويرد عليك دائماً، ولكنه لا يملك فماً.. فما هو؟", answer:"الصدى" },
+              { question:"أنا بداية النهاية، ونهاية الزمان والمكان، بداية النبات، ونهاية الإنسان.. فمن أنا؟", answer:"حرف النون" },
+              { question:"مليء بالمفاتيح ولكنه لا يستطيع فتح أي باب، ما هو؟", answer:"البيانو" },
+              { question:"أنا أسود عندما تشتريني، وأحمر عندما تستخدمني، ورمادي عندما ترميني.. فما أنا؟", answer:"الفحم" },
+              { question:"ما هو الشيء الذي لا تحب أن تلبسه، وإذا لبسته لا تراه أبداً؟", answer:"الكفن" },
+              { question:"حامل ومحمول، نصفه ناشف ونصفه مبلول، فما هو؟", answer:"السفينة" },
+              { question:"ما هو الشيء الذي يولد في الشهر مرة، ويموت في الشهر مرة؟", answer:"القمر" },
+              { question:"ما هو الشيء الذي إذا شرب مات، وإذا أكل عاش ونما؟", answer:"النار" },
+              { question:"من هو الخال الوحيد لأولاد عمتك؟", answer:"والدك" },
+              { question:"شيء بحجم الكف لكنه يلف الدنيا كلها، فما هو؟", answer:"طابع البريد" },
+              { question:"ما هو الشيء الذي له خمس أصابع ولكنه بلا لحم أو عظم؟", answer:"القفاز" },
+              { question:"ما هو الشيء الذي لا يبتل حتى لو نزل في الماء؟", answer:"الظل" }
+            ]
+          }
+        }
+      },
+      "معلومات عامة": {
+        icon: "💡",
+        levels: {
+          easy: {
+            label: "سؤال سهل", level: 1,
+            questions: [
+              { question:"كم عدد أيام الأسبوع؟", answer:"7 أيام" },
+              { question:"ما هو الحيوان الذي يُلقب بسفينة الصحراء؟", answer:"الجمل" },
+              { question:"ما هو الكوكب الذي نعيش عليه؟", answer:"الأرض" },
+              { question:"ما هو لون السماء الصافية في النهار؟", answer:"أزرق" },
+              { question:"ما هو الغاز الذي نتنفسه لنعيش؟", answer:"الأكسجين" },
+              { question:"عاصمة المملكة العربية السعودية؟", answer:"الرياض" },
+              { question:"كم عدد أصابع اليد الواحدة؟", answer:"5 أصابع" },
+              { question:"في أي شهر يصوم المسلمون؟", answer:"شهر رمضان" },
+              { question:"ما هو أسرع حيوان بري في العالم؟", answer:"الفهد" },
+              { question:"ما هو أطول نهر في العالم؟", answer:"نهر النيل" },
+              { question:"لون الموز الطبيعي من الداخل؟", answer:"أبيض / أصفر فاتح" },
+              { question:"كم عدد قارات العالم؟", answer:"7 قارات" },
+              { question:"عكس كلمة حار؟", answer:"بارد" },
+              { question:"ما هو الحيوان الذي يعطينا الحليب؟", answer:"البقرة (أو الماعز/الإبل)" },
+              { question:"ما هو لون الدم الطبيعي؟", answer:"أحمر" },
+              { question:"بأي عضو في الجسم تكون حاسة الشم؟", answer:"الأنف" },
+              { question:"ما هو أول حرف في الحروف الهجائية العربية؟", answer:"حرف الألف" },
+              { question:"ما هو شكل إطارات السيارة (الكفرات)؟", answer:"دائري" },
+              { question:"ماذا يسمى صغير الكلب؟", answer:"جرو" },
+              { question:"ما هو لون الخشب في الغالب؟", answer:"بني" },
+              { question:"فاكهة لونها أصفر وشكلها يشبه الهلال؟", answer:"الموز" },
+              { question:"ما هو مصدر الضوء والحرارة للأرض في النهار؟", answer:"الشمس" },
+              { question:"كم عدد عيون الإنسان الطبيعي؟", answer:"عينان (2)" },
+              { question:"حيوان أليف يموء؟", answer:"القط (البسة)" },
+              { question:"حيوان أليف ينبح؟", answer:"الكلب" },
+              { question:"طائر حجمه كبير جداً ولكنه لا يطير؟", answer:"النعامة" },
+              { question:"ما هو المكان الذي يذهب إليه المسلمون للصلاة؟", answer:"المسجد" },
+              { question:"ما هو أكبر حيوان على وجه الأرض؟", answer:"الحوت الأزرق" },
+              { question:"ما هو المعدن الذي يُصنع منه الذهب؟", answer:"الذهب" },
+              { question:"ما هو لون العشب الطبيعي؟", answer:"أخضر" },
+              { question:"مشروب لونه أسود أو بني يُشرب لزيادة التركيز؟", answer:"القهوة" },
+              { question:"ما هو الفصل الذي تتساقط فيه أوراق الشجر؟", answer:"فصل الخريف" },
+              { question:"ما هو الفصل الذي تشتد فيه حرارة الجو؟", answer:"فصل الصيف" },
+              { question:"أين يعيش السمك؟", answer:"في الماء (البحر/النهر)" },
+              { question:"ما هي الأداة التي تستخدم لقص الورق؟", answer:"المقص" },
+              { question:"ما هو لون طائر الغراب؟", answer:"أسود" },
+              { question:"ما هو لون الثلج؟", answer:"أبيض" },
+              { question:"ما هو عكس كلمة طويل؟", answer:"قصير" },
+              { question:"من أي جهة تشرق الشمس؟", answer:"من الشرق" },
+              { question:"في أي جهة تغرب الشمس؟", answer:"في الغرب" },
+              { question:"ماذا يسمى بيت النحل؟", answer:"خلية" },
+              { question:"ما هو السائل الذي يخرج من العين عند البكاء؟", answer:"الدموع" },
+              { question:"ما هي الحشرة التي تنتج العسل؟", answer:"النحلة" },
+              { question:"ما هو طعم السكر؟", answer:"حلو" },
+              { question:"ما هو طعم الليمون؟", answer:"حامض" },
+              { question:"ما هو لون الفحم؟", answer:"أسود" },
+              { question:"حيوان زاحف طويل وليس له أرجل؟", answer:"الثعبان (الأفعى)" },
+              { question:"ماذا يرتدي الناس في أقدامهم للمشي في الشارع؟", answer:"الحذاء" },
+              { question:"ما هي الأداة التي نستخدمها لمعرفة الوقت؟", answer:"الساعة" },
+              { question:"مكان نذهب إليه في الصغر للتعلم والدراسة؟", answer:"المدرسة" }
+            ]
+          },
+          medium: {
+            label: "سؤال متوسط", level: 2,
+            questions: [
+              { question:"ما هو أطول مضيق بحري في العالم؟", answer:"مضيق ملقا" },
+              { question:"أي دولة هي الأكبر مساحة في قارة أفريقيا؟", answer:"الجزائر" },
+              { question:"ما هو المعدن الوحيد الذي يكون سائلاً في درجة حرارة الغرفة؟", answer:"الزئبق" },
+              { question:"ما هي اللغة الرسمية في البرازيل؟", answer:"البرتغالية" },
+              { question:"ما هو أعمق خندق محيطي في العالم؟", answer:"خندق ماريانا" },
+              { question:"من هو العالم الذي اكتشف البنسلين؟", answer:"ألكسندر فلمنج" },
+              { question:"ما هي عاصمة كندا؟", answer:"أوتاوا" },
+              { question:"ما هو أصغر كوكب في المجموعة الشمسية؟", answer:"عطارد" },
+              { question:"ما هو الحيوان البحري الذي يموت اختناقاً إذا توقف عن الحركة؟", answer:"القرش الأبيض" },
+              { question:"ما هو اسم أطول وأقوى عظمة في جسم الإنسان؟", answer:"عظمة الفخذ" },
+              { question:"أي عنصر كيميائي يُرمز له بالحرف K؟", answer:"البوتاسيوم" },
+              { question:"ما هي الدولة الأوروبية التي تُعرف بـ 'أرض الألف بحيرة'؟", answer:"فنلندا" },
+              { question:"من هو الكاتب الفرنسي مؤلف رواية 'البؤساء'؟", answer:"فيكتور هوجو" },
+              { question:"ما هي وحدة قياس المقاومة الكهربائية؟", answer:"الأوم (Ohm)" },
+              { question:"ما هي أقسى مادة طبيعية على وجه الأرض؟", answer:"الألماس" },
+              { question:"في أي عام ميلادي انتهت الحرب العالمية الثانية؟", answer:"1945" },
+              { question:"ما هي الدولة التي تمتلك أطول خط ساحلي في العالم؟", answer:"كندا" },
+              { question:"ما هو الغاز الأكثر وفرة ونسبة في الغلاف الجوي للأرض؟", answer:"النيتروجين" },
+              { question:"من هو الرسام الهولندي الذي رسم لوحة 'ليلة النجوم'؟", answer:"فينسنت فان جوخ" },
+              { question:"ما هي أصغر دولة مستقلة في العالم من حيث المساحة؟", answer:"الفاتيكان" },
+              { question:"ما هي أسرع حشرة طائرة في العالم؟", answer:"اليعسوب" },
+              { question:"ما هو الاسم الكيميائي العلمي لملح الطعام؟", answer:"كلوريد الصوديوم" },
+              { question:"ما هي أعلى قمة جبلية على وجه الأرض؟", answer:"قمة إيفرست" },
+              { question:"في أي مدينة يقع المقر الرئيسي للأمم المتحدة؟", answer:"نيويورك" },
+              { question:"ما هو العضو الأكبر والأثقل في جسم الإنسان؟", answer:"الجلد" },
+              { question:"من هو العالم والمخترع الذي طوّر المصباح الكهربائي العملي؟", answer:"توماس إديسون" },
+              { question:"ما هو الكوكب الذي يُعرف بـ 'توأم الأرض' لتقاربهما في الحجم والكتلة؟", answer:"كوكب الزهرة" },
+              { question:"ما هي القارة الوحيدة التي تخلو تماماً من الزواحف والثعابين؟", answer:"أنتاركتيكا (القارة القطبية الجنوبية)" },
+              { question:"ما هو أطول حيوان بري على وجه الأرض؟", answer:"الزرافة" },
+              { question:"من هو الفيلسوف اليوناني الذي كان تلميذاً لسقراط ومعلماً لأرسطو؟", answer:"أفلاطون" },
+              { question:"ما هو المحيط الذي كان يُطلق عليه قديماً اسم 'بحر الظلمات'؟", answer:"المحيط الأطلسي" },
+              { question:"ما هي أول حضارة ودولة استخدمت النقود الورقية في التاريخ؟", answer:"الصين" },
+              { question:"ما هو الهرمون المسؤول عن تنظيم نسبة السكر في الدم؟", answer:"الإنسولين" },
+              { question:"ما هو العلم الذي يختص بدراسة الطقس والأرصاد الجوية؟", answer:"الميتيورولوجيا" },
+              { question:"أين توجد حاسة التذوق عند الفراشة؟", answer:"في أرجلها" },
+              { question:"ما هي القناة المائية التي تربط بين البحر الأحمر والبحر الأبيض المتوسط؟", answer:"قناة السويس" },
+              { question:"من هو العالم الفيزيائي الذي صاغ 'النظرية النسبية'؟", answer:"ألبرت أينشتاين" },
+              { question:"ما هو الغاز الطبيعي الأثقل وزناً؟", answer:"غاز الرادون" },
+              { question:"ما هي الدولة العربية الوحيدة التي تعتبر شبه جزيرة بالكامل تقريباً؟", answer:"قطر" },
+              { question:"ما هو الاسم القديم لمدينة إسطنبول التركية؟", answer:"القسطنطينية" },
+              { question:"ما هو الكوكب الذي يمتلك أكبر عدد من الأقمار المكتشفة في مجموعتنا الشمسية؟", answer:"كوكب زحل" },
+              { question:"ما هو الفيتامين الأساسي الذي يُصنعه الجلد عند التعرض لأشعة الشمس؟", answer:"فيتامين د (D)" },
+              { question:"ما هي عاصمة دولة أستراليا؟", answer:"كانبيرا" },
+              { question:"ما هو الوباء الخطير الذي اجتاح أوروبا وكان يُعرف بـ 'الموت الأسود'؟", answer:"الطاعون" },
+              { question:"من هو أول رائد فضاء صعد إلى الفضاء الخارجي في التاريخ؟", answer:"يوري غاغارين" },
+              { question:"ما هي الشجرة التي تُعتبر الرمز العالمي الأول للسلام؟", answer:"شجرة الزيتون" },
+              { question:"ما هو العنصر الكيميائي الأكثر شيوعاً ووفرة في الكون بأسره؟", answer:"الهيدروجين" },
+              { question:"ما هي العملة الرسمية في اليابان؟", answer:"الين الياباني" },
+              { question:"من هو مؤسس علم الاجتماع ومؤلف كتاب 'المقدمة'؟", answer:"ابن خلدون" },
+              { question:"ما هي القارة التي تضم أكبر عدد من الدول المُستقلة؟", answer:"قارة أفريقيا" }
+            ]
+          },
+          hard: {
+            label: "سؤال صعب", level: 3,
+            questions: [
+              { question:"ما هو أعمق كهف مكتشف في العالم حتى الآن؟", answer:"كهف كروبيرا (فرونيا) في جورجيا" },
+              { question:"ما هو العنصر الكيميائي الذي يمتلك أعلى نقطة انصهار على الإطلاق؟", answer:"التنجستن" },
+              { question:"من هو أول إمبراطور روماني اعتنق الديانة المسيحية؟", answer:"قسطنطين الأول (العظيم)" },
+              { question:"ما اسم المعاهدة التاريخية التي قسمت الإمبراطورية الكارولنجية عام 843م؟", answer:"معاهدة فيردان" },
+              { question:"ما هي اللغة الأقدم المكتوبة التي تم اكتشافها في التاريخ البشري؟", answer:"اللغة المسمارية السومرية" },
+              { question:"ما هو الاسم العلمي الدقيق لمرض 'داء الكلب'؟", answer:"الفيروس الرابدي (Rabies)" },
+              { question:"من هو الفيلسوف الألماني الذي ألف كتاب 'هكذا تكلم زرادشت'؟", answer:"فريدريك نيتشه" },
+              { question:"ما هي الدولة الوحيدة في العالم التي لا يحتوي علمها الوطني على شكل مستطيل أو مربع؟", answer:"نيبال" },
+              { question:"ما هو اسم أصغر عظمة في جسم الإنسان وأين تقع بالتحديد؟", answer:"عظمة الركاب (في الأذن الوسطى)" },
+              { question:"ما هي الجزيرة النائية التي استُبعد إليها نابليون بونابرت في منفاه الأخير ومات فيها؟", answer:"جزيرة سانت هيلانة" },
+              { question:"ما هو الكوكب القزم في نظامنا الشمسي الذي يمتلك شكلاً بيضاوياً غريباً بسبب سرعة دورانه؟", answer:"كوكب هاوميا" },
+              { question:"في الفيزياء، ما هي وحدة قياس التدفق المغناطيسي؟", answer:"الويبر (Weber)" },
+              { question:"من هو العالم الفيزيائي الذي ابتكر مقياس درجات الحرارة المطلق (الكلفن)؟", answer:"ويليام طومسون (لورد كلفن)" },
+              { question:"ما هو الاسم العلمي لأندر فصيلة دم في العالم والتي تُعرف بـ 'الدم الذهبي'؟", answer:"Rh-null" },
+              { question:"ما هو الاسم القديم الذي كان يُطلق على دولة سريلانكا قبل عام 1972؟", answer:"سيلان" },
+              { question:"ما هو المرض الذي يُعرف طبياً وعلمياً باسم (Spongiform Encephalopathy)؟", answer:"مرض جنون البقر" },
+              { question:"في أي عام ميلادي تم اكتشاف البنسلين عن طريق الصدفة؟", answer:"1928 م" },
+              { question:"ما هو النهر الأوروبي الذي يمر عبر أكبر عدد من العواصم في العالم (4 عواصم)؟", answer:"نهر الدانوب" },
+              { question:"من هو العالم النمساوي الذي يُعتبر 'أب علم الوراثة الحديث'؟", answer:"غريغور مندل" },
+              { question:"ما هي أعلى بحيرة صالحة للملاحة التجارية في العالم وتقع في أمريكا الجنوبية؟", answer:"بحيرة تيتيكاكا" },
+              { question:"ما هو اسم البكتيريا الحلزونية المسؤولة بشكل رئيسي عن قرحة المعدة؟", answer:"الملوية البوابية (Helicobacter pylori)" },
+              { question:"ما هو الاسم الكيميائي العلمي لدواء 'الأسبرين'؟", answer:"حمض أسيتيل ساليسيليك" },
+              { question:"ما هي الدولة الأفريقية التي كانت تُعرف تاريخياً باسم 'أبيسينيا' (الحبشة)؟", answer:"إثيوبيا" },
+              { question:"ما هو الثابت الفيزيائي الذي يُرمز له بحرف 'c' في المعادلات العلمية؟", answer:"سرعة الضوء في الفراغ" },
+              { question:"ما هو الهرمون المسؤول عن تنظيم دورة النوم والاستيقاظ (الساعة البيولوجية) في الجسم؟", answer:"هرمون الميلاتونين" },
+              { question:"من هو الشاعر الإغريقي الأعمى المنسوب إليه تأليف ملحمتي 'الإلياذة والأوديسة'؟", answer:"هوميروس" },
+              { question:"ما هو أصل تسمية قارة 'أمريكا' بهذا الاسم؟", answer:"نسبة للمستكشف أمريغو فسبوتشي" },
+              { question:"ما هي أعمق نقطة معروفة في المحيط الأطلسي بأسره؟", answer:"خندق بورتوريكو (منخفض ميلووكي)" },
+              { question:"ما هو العنصر الكيميائي (غير الماء) الذي يتمدد ويزداد حجمه عندما يتجمد؟", answer:"الجاليوم (أو البزموت/السيليكون)" },
+              { question:"ما هو اسم أقدم مدينة مأهولة بالسكان في العالم بشكل مستمر وبدون انقطاع؟", answer:"دمشق (أو أريحا)" },
+              { question:"ما هو اسم الإنزيم اللعابي الذي يبدأ بهضم النشا في الفم؟", answer:"إنزيم الأميليز (البتيالين)" },
+              { question:"في أي مدينة تم التوقيع على معاهدة تأسيس حلف شمال الأطلسي (الناتو) عام 1949؟", answer:"واشنطن العاصمة" },
+              { question:"ما هو الفيتامين الذي كان يؤدي نقصه الحاد لدى البحارة قديماً إلى مرض الإسقربوط؟", answer:"فيتامين سي (Vitamin C)" },
+              { question:"ما هي أول دولة في العالم أعطت المرأة حق التصويت بالكامل في الانتخابات الوطنية عام 1893؟", answer:"نيوزيلندا" },
+              { question:"ما هو الطائر الوحيد في العالم الذي يمكنه الطيران والتحليق إلى الخلف؟", answer:"طائر الطنان" },
+              { question:"ما هي العضلة الأقوى في جسم الإنسان (مقارنة بحجمها)؟", answer:"العضلة الماضغة (عضلة الفك)" },
+              { question:"ما هي القارة الوحيدة على كوكب الأرض التي لا يوجد بها أي براكين نشطة حالياً؟", answer:"قارة أستراليا" },
+              { question:"ما هو المركب الكيميائي الذي يُصنف كأقوى حمض معروف على وجه الأرض ويمتلك أعلى درجة تآكل؟", answer:"حمض الفلوروأنتيمونيك" },
+              { question:"من هو العالم المسلم الذي يُعتبر المؤسس الحقيقي لعلم الجبر؟", answer:"الخوارزمي" },
+              { question:"ما هو الكوكب في نظامنا الشمسي الذي يكون طول يومه (دورته حول نفسه) أطول من سنته (دورته حول الشمس)؟", answer:"كوكب الزهرة" },
+              { question:"ما هي الدولة الآسيوية التي تتكون من أرخبيل يضم أكثر من 17 ألف جزيرة؟", answer:"إندونيسيا" },
+              { question:"ما هو البروتين الهيكلي الأساسي الذي يشكل الشعر والأظافر والطبقة الخارجية للجلد؟", answer:"الكيراتين" },
+              { question:"ما هو مقياس الزلازل الحديث الذي يعتمد على كمية الطاقة المتحررة ويُعتبر أدق من مقياس ريختر القديم؟", answer:"مقياس درجة العزم (Moment Magnitude Scale)" },
+              { question:"من هي العالمة التي اكتشفت عنصري الراديوم والبولونيوم المشعين؟", answer:"ماري كوري" },
+              { question:"ما هي الدولة الآسيوية الوحيدة التي لم تخضع للاستعمار أو الحكم من قبل أي قوة أوروبية أبدًا؟", answer:"تايلاند (سيام سابقاً)" },
+              { question:"ما هي الغازات النبيلة التي تُستخدم غالباً داخل مصابيح الإضاءة الفلورية لإنتاج الضوء؟", answer:"الأرجون والزئبق (أو النيون)" },
+              { question:"ما هو الاسم الطبي للغشاء الرقيق المزدوج الذي يحيط بعضلة القلب ويحميها؟", answer:"التامور (Pericardium)" },
+              { question:"في علم الفلك، ماذا يسمى الحد أو النقطة حول الثقب الأسود التي لا يمكن لأي شيء، حتى الضوء، الهروب منها؟", answer:"أفق الحدث (Event Horizon)" },
+              { question:"ما هي أول مادة بلاستيكية صناعية في التاريخ واكتشفها العالم ألكسندر باركس؟", answer:"الباركسين (السيليلويد)" },
+              { question:"ما هي الدولة التي تتشارك أطول حدود برية دولية مستمرة غير منقطعة في العالم مع دولة أخرى؟", answer:"كندا (مع الولايات المتحدة)" }
+            ]
+          }
+        }
+      }
+    };
+
+    // ==========================================
+    // 2. المنطق (Javascript) الخاص باللعبة
+    // ==========================================
+    const startPage = document.getElementById('startPage');
+    const gamePage = document.getElementById('gamePage');
+    const teamOneInput = document.getElementById('teamOneInput');
+    const teamTwoInput = document.getElementById('teamTwoInput');
+    const goalSelect = document.getElementById('goalSelect');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const backToStartBtn = document.getElementById('backToStartBtn');
+
+    const teamLeftName = document.getElementById('teamLeftName');
+    const teamRightName = document.getElementById('teamRightName');
+    const teamOneBoxName = document.getElementById('teamOneBoxName');
+    const teamTwoBoxName = document.getElementById('teamTwoBoxName');
+    const goalLabel = document.getElementById('goalLabel');
+    const currentCategoryInfo = document.getElementById('currentCategoryInfo');
+    const turnInfo = document.getElementById('turnInfo');
+    const teamOneScore = document.getElementById('teamOneScore');
+    const teamTwoScore = document.getElementById('teamTwoScore');
+    const teamLeftTopScore = document.getElementById('teamLeftTopScore');
+    const teamRightTopScore = document.getElementById('teamRightTopScore');
+    const categoryGrid = document.getElementById('categoryGrid');
+    const levelGrid = document.getElementById('levelGrid');
+    const categoriesPage = document.getElementById('categoriesPage');
+    const levelsPage = document.getElementById('levelsPage');
+    const backToCategoriesBtn = document.getElementById('backToCategoriesBtn');
+    const switchTeamBtn = document.getElementById('switchTeamBtn');
+    const resetGameBtn = document.getElementById('resetGameBtn');
+
+    const questionOverlay = document.getElementById('questionOverlay');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalLevel = document.getElementById('modalLevel');
+    const modalQuestion = document.getElementById('modalQuestion');
+    const questionImageWrap = document.getElementById('questionImageWrap');
+    const questionImage = document.getElementById('questionImage');
+    const answerBox = document.getElementById('answerBox');
+    const modalResult = document.getElementById('modalResult');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const finishQuestionBtn = document.getElementById('finishQuestionBtn');
+    const assignPointsRow = document.getElementById('assignPointsRow');
+    const awardTeamOneBtn = document.getElementById('awardTeamOneBtn');
+    const awardTeamTwoBtn = document.getElementById('awardTeamTwoBtn');
+    const noPointsBtn = document.getElementById('noPointsBtn');
+    const timerBox = document.getElementById('timerBox');
+    const showAnswerBtn = document.getElementById('showAnswerBtn');
+
+    const winnerOverlay = document.getElementById('winnerOverlay');
+    const winnerText = document.getElementById('winnerText');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const closeWinnerBtn = document.getElementById('closeWinnerBtn');
+
+    let selectedCategory = Object.keys(categories)[0];
+    let currentTeam = 1;
+    let targetScore = 15;
+    let scores = {1:0,2:0};
+    let currentQuestion = null;
+    let currentQuestionPoints = 0;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    const askedTracker = {};
+
+    // --- نظام الحفظ (تعديل كامل لحفظ حالة الصفحة) ---
+    function saveGameState() {
+      try {
+        const state = {
+          team1Name: teamOneBoxName.textContent,
+          team2Name: teamTwoBoxName.textContent,
+          targetScore: targetScore,
+          scores: scores,
+          currentTeam: currentTeam,
+          askedTracker: askedTracker,
+          gameActive: !gamePage.classList.contains('hidden'),
+          selectedCategory: selectedCategory, // حفظ الفئة الحالية
+          isLevelsPage: !levelsPage.classList.contains('hidden') // حفظ إن كنت داخل الفئة أم بالخارج
+        };
+        localStorage.setItem('ala_alrayiq_save', JSON.stringify(state));
+      } catch(e) { console.log("Local storage is not supported or blocked"); }
+    }
+
+    function loadGameState() {
+      try {
+        const saved = localStorage.getItem('ala_alrayiq_save');
+        if (saved) {
+          const state = JSON.parse(saved);
+          if (state.gameActive) {
+            targetScore = state.targetScore;
+            scores = state.scores;
+            currentTeam = state.currentTeam;
+            Object.assign(askedTracker, state.askedTracker);
+            selectedCategory = state.selectedCategory || Object.keys(categories)[0];
+
+            teamLeftName.textContent = state.team1Name;
+            teamRightName.textContent = state.team2Name;
+            teamOneBoxName.textContent = state.team1Name;
+            teamTwoBoxName.textContent = state.team2Name;
+            goalLabel.textContent = `الهدف: ${targetScore}`;
+
+            startPage.classList.add('hidden');
+            gamePage.classList.remove('hidden');
+            
+            // فتح الصفحة المناسبة (الفئات أو المستويات)
+            if (state.isLevelsPage) {
+               categoriesPage.classList.add('hidden');
+               levelsPage.classList.remove('hidden');
+               renderLevels();
+            } else {
+               categoriesPage.classList.remove('hidden');
+               levelsPage.classList.add('hidden');
+               renderCategories();
+            }
+
+            updateScoreUI();
+          }
+        }
+      } catch(e) { console.log("Failed to load saved state"); }
+    }
+
+    function clearGameState() {
+      try {
+        localStorage.removeItem('ala_alrayiq_save');
+      } catch(e) {}
+    }
+    // --------------------------------
+
+    questionImage.addEventListener('error', () => {
+      questionImage.src = '';
+      questionImageWrap.classList.add('hidden');
+    });
+
+    // تحديث النقاط لتصبح 1 و 2 و 3
+    function pointsByLevel(level){
+      if(level === 1) return 1;
+      if(level === 2) return 2;
+      return 3;
+    }
+
+    function formatTime(totalSeconds){
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2,'0');
+      const secs = String(totalSeconds % 60).padStart(2,'0');
+      return `${mins}:${secs}`;
+    }
+
+    function startGame(){
+      const team1 = teamOneInput.value.trim() || 'فريق الأحمر';
+      const team2 = teamTwoInput.value.trim() || 'فريق الأزرق';
+      targetScore = Number(goalSelect.value || 15);
+
+      teamLeftName.textContent = team1;
+      teamRightName.textContent = team2;
+      teamOneBoxName.textContent = team1;
+      teamTwoBoxName.textContent = team2;
+      goalLabel.textContent = `الهدف: ${targetScore}`;
+
+      startPage.classList.add('hidden');
+      gamePage.classList.remove('hidden');
+      categoriesPage.classList.remove('hidden');
+      levelsPage.classList.add('hidden');
+
+      selectedCategory = Object.keys(categories)[0];
+      currentTeam = 1;
+      scores = {1:0,2:0};
+      Object.keys(askedTracker).forEach(k => delete askedTracker[k]);
+
+      renderCategories();
+      renderLevels();
+      updateScoreUI();
+      saveGameState();
+    }
+
+    function renderCategories(){
+      categoryGrid.innerHTML = '';
+      Object.entries(categories).forEach(([name,data]) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'category-card';
+        card.innerHTML = `
+          <div class="icon">${data.icon}</div>
+          <h3>${name}</h3>
+          <p>اضغط للدخول</p>
+        `;
+        card.addEventListener('click', () => {
+          selectedCategory = name;
+          renderLevels();
+          categoriesPage.classList.add('hidden');
+          levelsPage.classList.remove('hidden');
+          saveGameState(); // حفظ أننا دخلنا صفحة المستويات
+        });
+        categoryGrid.appendChild(card);
+      });
+    }
+
+    function renderLevels(){
+      currentCategoryInfo.textContent = `الفئة الحالية: ${selectedCategory}`;
+      levelGrid.innerHTML = '';
+
+      ['easy','medium','hard'].forEach((key) => {
+        const item = categories[selectedCategory].levels[key];
+        const pts = pointsByLevel(item.level);
+        const card = document.createElement('div');
+        card.className = 'level-card';
+        // إضافة كلمة نقطة أو نقاط بناءً على الرقم
+        let pointText = pts === 1 ? 'نقطة واحدة' : pts === 2 ? 'نقطتين' : `${pts} نقاط`;
+        card.innerHTML = `
+          <div class="point-badge">${pointText}</div>
+          <h4>${item.label}</h4>
+          <button class="btn btn-primary" type="button">${item.label}</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => openQuestion(selectedCategory, key));
+        levelGrid.appendChild(card);
+      });
+    }
+
+    function getRandomQuestion(categoryName, levelKey){
+      const pool = categories[categoryName].levels[levelKey].questions;
+      const trackerKey = `${categoryName}-${levelKey}`;
+
+      if(!askedTracker[trackerKey]) askedTracker[trackerKey] = [];
+      if(askedTracker[trackerKey].length === pool.length) askedTracker[trackerKey] = [];
+
+      const availableIndexes = pool.map((_,i)=>i).filter(i => !askedTracker[trackerKey].includes(i));
+      const randomIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+      askedTracker[trackerKey].push(randomIndex);
+      
+      saveGameState();
+      return pool[randomIndex];
+    }
+
+    function openQuestion(categoryName, levelKey){
+      const levelInfo = categories[categoryName].levels[levelKey];
+      const picked = getRandomQuestion(categoryName, levelKey);
+
+      currentQuestion = { ...picked };
+      currentQuestionPoints = pointsByLevel(levelInfo.level);
+
+      modalCategory.textContent = categoryName;
+      let pointText = currentQuestionPoints === 1 ? 'نقطة واحدة' : currentQuestionPoints === 2 ? 'نقطتين' : `${currentQuestionPoints} نقاط`;
+      modalLevel.textContent = `${levelInfo.label} • ${pointText}`;
+      modalQuestion.textContent = picked.question;
+
+      answerBox.textContent = '';
+      answerBox.classList.add('hidden');
+      modalResult.textContent = '';
+      assignPointsRow.classList.add('hidden');
+
+      if(picked.image){
+        questionImage.src = picked.image;
+        questionImageWrap.classList.remove('hidden');
+      } else {
+        questionImage.src = '';
+        questionImageWrap.classList.add('hidden');
+      }
+
+      questionOverlay.classList.add('show');
+      startTimer();
+    }
+
+    function startTimer(){
+      clearInterval(timerInterval);
+      elapsedSeconds = 0;
+      timerBox.textContent = `الوقت: ${formatTime(elapsedSeconds)}`;
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        timerBox.textContent = `الوقت: ${formatTime(elapsedSeconds)}`;
+      }, 1000);
+    }
+
+    function showAnswer(){
+      if(!currentQuestion) return;
+      answerBox.textContent = currentQuestion.answer;
+      answerBox.classList.remove('hidden');
+      modalResult.textContent = 'تم إظهار الجواب. اختر الفريق الذي يحصل على النقاط.';
+      assignPointsRow.classList.remove('hidden');
+    }
+
+    function awardPoints(team){
+      scores[team] += currentQuestionPoints;
+      updateScoreUI();
+      checkWinner();
+      let pointText = currentQuestionPoints === 1 ? 'نقطة' : currentQuestionPoints === 2 ? 'نقطتين' : `${currentQuestionPoints} نقاط`;
+      modalResult.textContent = `تمت إضافة ${pointText} إلى ${team === 1 ? teamOneBoxName.textContent : teamTwoBoxName.textContent}.`;
+      assignPointsRow.classList.add('hidden');
+      saveGameState();
+    }
+
+    function noPoints(){
+      modalResult.textContent = 'تم إنهاء السؤال بدون إضافة نقاط.';
+      assignPointsRow.classList.add('hidden');
+    }
+
+    function updateScoreUI(){
+      teamOneScore.textContent = scores[1];
+      teamTwoScore.textContent = scores[2];
+      teamLeftTopScore.textContent = scores[1];
+      teamRightTopScore.textContent = scores[2];
+      turnInfo.textContent = `الدور الحالي: ${currentTeam === 1 ? teamOneBoxName.textContent : teamTwoBoxName.textContent}`;
+    }
+
+    function switchTeam(){
+      currentTeam = currentTeam === 1 ? 2 : 1;
+      updateScoreUI();
+      saveGameState();
+    }
+
+    function resetGame(){
+      scores = {1:0,2:0};
+      currentTeam = 1;
+      Object.keys(askedTracker).forEach(k => delete askedTracker[k]);
+      updateScoreUI();
+      closeModal();
+      clearGameState();
+    }
+
+    function checkWinner(){
+      if(scores[1] >= targetScore) showWinner(teamOneBoxName.textContent);
+      else if(scores[2] >= targetScore) showWinner(teamTwoBoxName.textContent);
+    }
+
+    function showWinner(name){
+      winnerText.textContent = `${name} هو الفائز!`;
+      winnerOverlay.classList.add('show');
+    }
+
+    function closeModal(){
+      clearInterval(timerInterval);
+      questionOverlay.classList.remove('show');
+      questionImage.src = '';
+      questionImageWrap.classList.add('hidden');
+      answerBox.textContent = '';
+      answerBox.classList.add('hidden');
+      assignPointsRow.classList.add('hidden');
+      modalResult.textContent = '';
+      timerBox.textContent = 'الوقت: 00:00';
+      currentQuestion = null;
+      currentQuestionPoints = 0;
+    }
+
+    function resetWholeGame(){
+      scores = {1:0,2:0};
+      currentTeam = 1;
+      Object.keys(askedTracker).forEach(k => delete askedTracker[k]);
+      winnerOverlay.classList.remove('show');
+      questionOverlay.classList.remove('show');
+      categoriesPage.classList.remove('hidden');
+      levelsPage.classList.add('hidden');
+      updateScoreUI();
+      renderCategories();
+      renderLevels();
+      clearGameState();
+    }
+
+    function backToStart(){
+      startPage.classList.remove('hidden');
+      gamePage.classList.add('hidden');
+      categoriesPage.classList.remove('hidden');
+      levelsPage.classList.add('hidden');
+      closeModal();
+      winnerOverlay.classList.remove('show');
+      clearGameState();
+    }
+
+    function backToCategories(){
+      levelsPage.classList.add('hidden');
+      categoriesPage.classList.remove('hidden');
+      saveGameState(); // تحديث الحفظ ليعرف أنك رجعت للشاشة السابقة
+    }
+
+    startGameBtn.addEventListener('click', startGame);
+    backToStartBtn.addEventListener('click', backToStart);
+    backToCategoriesBtn.addEventListener('click', backToCategories);
+    switchTeamBtn.addEventListener('click', switchTeam);
+    resetGameBtn.addEventListener('click', resetGame);
+    closeModalBtn.addEventListener('click', closeModal);
+    finishQuestionBtn.addEventListener('click', closeModal);
+    showAnswerBtn.addEventListener('click', showAnswer);
+    awardTeamOneBtn.addEventListener('click', () => awardPoints(1));
+    awardTeamTwoBtn.addEventListener('click', () => awardPoints(2));
+    noPointsBtn.addEventListener('click', noPoints);
+    playAgainBtn.addEventListener('click', resetWholeGame);
+    closeWinnerBtn.addEventListener('click', () => winnerOverlay.classList.remove('show'));
+
+    // تشغيل استرجاع اللعبة إذا كان فيه حفظ سابق
+    loadGameState();
+    updateScoreUI();
+
+  </script>
+</body>
+</html>
